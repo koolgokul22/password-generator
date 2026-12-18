@@ -1,4 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
+import { generatePassword } from "../lib/generatePassword";
 import "./PasswordGen.css";
 
 function PasswordGenerator() {
@@ -9,23 +10,6 @@ function PasswordGenerator() {
   const [sliderValue, setSliderValue] = useState(6);
   const [copyButtonName, setCopyButtonName] = useState("Copy");
 
-  const generatePassword = useCallback(() => {
-    let generatedPassword = "";
-    let PASSWORDSTRING = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-    const NUMS = "1234567890";
-    const SPECIAL_CHARACTERS = "!@#$%^&*()_+-=[{]}|:;?";
-
-    if (numberChecked) PASSWORDSTRING += NUMS;
-    if (specialCharactersChecked) PASSWORDSTRING += SPECIAL_CHARACTERS;
-
-    for (let i = 0; i < sliderValue; i++) {
-      const charIndex = Math.floor(Math.random() * PASSWORDSTRING.length);
-      generatedPassword += PASSWORDSTRING.charAt(charIndex);
-    }
-
-    setPassword(generatedPassword);
-  }, [sliderValue, specialCharactersChecked, numberChecked]);
-
   function copyPasswordToClipboard() {
     window.navigator.clipboard.writeText(password);
     setCopyButtonName("Copied !");
@@ -34,11 +18,16 @@ function PasswordGenerator() {
     }, 1000);
   }
 
-  useEffect(generatePassword, [
-    numberChecked,
-    specialCharactersChecked,
-    sliderValue,
-  ]);
+  useEffect(() => {
+    setPassword(
+      generatePassword({
+        length: sliderValue,
+        includeNumbers: numberChecked,
+        includeSpecialCharacters: specialCharactersChecked,
+      })
+    );
+  }, [numberChecked, specialCharactersChecked, sliderValue]);
+
   return (
     <>
       <div className="main-container">
