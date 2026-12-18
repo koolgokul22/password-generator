@@ -19,7 +19,7 @@ function PasswordGenerator() {
     if (specialCharactersChecked) PASSWORDSTRING += SPECIAL_CHARACTERS;
 
     for (let i = 0; i < sliderValue; i++) {
-      const charIndex = Math.floor(Math.random() * PASSWORDSTRING.length + 1);
+      const charIndex = Math.floor(Math.random() * PASSWORDSTRING.length);
       generatedPassword += PASSWORDSTRING.charAt(charIndex);
     }
 
